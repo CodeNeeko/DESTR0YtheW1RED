@@ -39,16 +39,18 @@ pre {
 }
 
 
-/* pager: page 1 shows by default, page 2 when it (or something in it) is targeted */
-#p2 { display: none; }
-#p2:target, #p2:has(:target) { display: block; }
-body:has(#p2:target) #p1, body:has(#p2 :target) #p1 { display: none; }
+/* pager: page 1 (index) shows by default, pages 2 and 3 when targeted */
+#p2, #p3 { display: none; }
+#p2:target, #p2:has(:target), #p3:target, #p3:has(:target) { display: block; }
+body:has(#p2:target, #p2 :target, #p3:target, #p3 :target) #p1 { display: none; }
+
 
 </style>
 </head>
 <body>
 <div class="container">
 <div class="content">
+<div id="p1">
 <pre>
 
 $ tree
@@ -78,10 +80,16 @@ $ tree
     |-- <a href="#mshta">mal-mshta.log</a>
     |-- <a href="#archive">mal-archive.log</a>
     `-- <a href="#c2">mal-c2-beacon.log</a>
-</pre>
 
-<div id="p1">
+<hr>
+        &lt;&lt; prev    [1]    <a href="#p2">2</a>    <a href="#p3">3</a>    <a href="#p2">next &gt;&gt;</a>
+</pre>
+</div>
+
+<div id="p2">
 <pre>
+<a href="#p1">[ &lt;&lt; back to index ]</a>
+
 <a id="method"></a><hr>
 $ cat method.log
 
@@ -205,12 +213,14 @@ $ cat phish-teams.log
         content.
 
 <hr>
-        &lt;&lt; prev    [1]   <a href="#p2">2</a>    <a href="#p2">next &gt;&gt;</a>
+        <a href="#p1">&lt;&lt; prev</a>    <a href="#p1">1</a>    [2]    <a href="#p3">3</a>    <a href="#p3">next &gt;&gt;</a>
 </pre>
 </div>
 
-<div id="p2">
+<div id="p3">
 <pre>
+<a href="#p1">[ &lt;&lt; back to index ]</a>
+
 <a id="edr"></a><hr>
 $ cat mal-edr-block.log
 
@@ -369,9 +379,10 @@ $ cat mal-c2-beacon.log
                     is confirmed
 
 <hr>
-        <a href="#p1">&lt;&lt; prev</a>    <a href="#p1">1</a>   [2]    next &gt;&gt;
+        <a href="#p2">&lt;&lt; prev</a>    <a href="#p1">1</a>    <a href="#p2">2</a>    [3]    next &gt;&gt;
 </pre>
 </div>
+
 </div>
 </div>
 </body>
