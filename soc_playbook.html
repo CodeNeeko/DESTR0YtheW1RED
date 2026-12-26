@@ -38,6 +38,12 @@ pre {
     margin: 0 auto;
 }
 
+
+/* pager: page 1 shows by default, page 2 when it (or something in it) is targeted */
+#p2 { display: none; }
+#p2:target, #p2:has(:target) { display: block; }
+body:has(#p2:target) #p1, body:has(#p2 :target) #p1 { display: none; }
+
 </style>
 </head>
 <body>
@@ -49,19 +55,34 @@ $ tree
 .
 |-- <a href="#method">method.log</a>
 |
-`-- phishing/
-    |-- <a href="#m365">phish-m365.log</a>
-    |-- <a href="#invoice">phish-invoice.log</a>
-    |-- <a href="#oauth">phish-oauth.log</a>
-    |-- <a href="#qr">phish-qr.log</a>
-    |-- <a href="#bec">phish-bec.log</a>
-    |-- <a href="#internal">phish-internal.log</a>
-    |-- <a href="#voicemail">phish-voicemail.log</a>
-    |-- <a href="#mfa">phish-mfa-expiry.log</a>
-    `-- <a href="#teams">phish-teams.log</a>
+|-- phishing/
+|   |-- <a href="#m365">phish-m365.log</a>
+|   |-- <a href="#invoice">phish-invoice.log</a>
+|   |-- <a href="#oauth">phish-oauth.log</a>
+|   |-- <a href="#qr">phish-qr.log</a>
+|   |-- <a href="#bec">phish-bec.log</a>
+|   |-- <a href="#internal">phish-internal.log</a>
+|   |-- <a href="#voicemail">phish-voicemail.log</a>
+|   |-- <a href="#mfa">phish-mfa-expiry.log</a>
+|   `-- <a href="#teams">phish-teams.log</a>
+|
+`-- malware/
+    |-- <a href="#edr">mal-edr-block.log</a>
+    |-- <a href="#word">mal-word-child.log</a>
+    |-- <a href="#lnk">mal-lnk-script.log</a>
+    |-- <a href="#stealer">mal-infostealer.log</a>
+    |-- <a href="#usb">mal-usb.log</a>
+    |-- <a href="#task">mal-sched-task.log</a>
+    |-- <a href="#service">mal-service.log</a>
+    |-- <a href="#dll">mal-dll-sideload.log</a>
+    |-- <a href="#mshta">mal-mshta.log</a>
+    |-- <a href="#archive">mal-archive.log</a>
+    `-- <a href="#c2">mal-c2-beacon.log</a>
+</pre>
 
-
-<a name="method"></a><hr>
+<div id="p1">
+<pre>
+<a id="method"></a><hr>
 $ cat method.log
 
 <font color="#66ffff">[TASK]</font> Universal SOC investigation method.
@@ -78,7 +99,7 @@ $ cat method.log
 [0x0A] <font color="#33ff33">[DETECT    ]</font> improve detection
 
 
-<a name="m365"></a><hr>
+<a id="m365"></a><hr>
 $ cat phish-m365.log
 
 # Spoofed Microsoft 365 Password Reset
@@ -98,7 +119,7 @@ $ cat phish-m365.log
 [0x09] <font color="#ff5555">[CONTAIN   ]</font> block IOCs, purge, revoke sessions, reset creds, remove attacker-added MFA, contain host
 
 
-<a name="invoice"></a><hr>
+<a id="invoice"></a><hr>
 $ cat phish-invoice.log
 
 # Invoice HTML Attachment Credential Phish
@@ -116,7 +137,7 @@ $ cat phish-invoice.log
 [0x08] <font color="#ff77ff">[HUNT      ]</font> scope beyond the first user
 [0x09] <font color="#ff5555">[CONTAIN   ]</font> contain based on evidence
 
-<a name="oauth"></a><hr>
+<a id="oauth"></a><hr>
 $ cat phish-oauth.log
 
 # OAuth Consent Phishing via Shared Document
@@ -133,7 +154,7 @@ $ cat phish-oauth.log
 [0x08] <font color="#ff77ff">[HUNT      ]</font> scope beyond the first user
 [0x09] <font color="#ff5555">[CONTAIN   ]</font> contain based on evidence
 
-<a name="qr"></a><hr>
+<a id="qr"></a><hr>
 $ cat phish-qr.log
 
 # QR Code Phishing from Corporate Email
@@ -141,7 +162,7 @@ $ cat phish-qr.log
 <font color="#ff5555">[ALERT]</font> A message contains a QR code leading mobile users to a credential-harvesting site.
 <font color="#66ffff">[TASK ]</font> Trace an attack where URL inspection at the email layer may not expose the final destination.
 
-<a name="bec"></a><hr>
+<a id="bec"></a><hr>
 $ cat phish-bec.log
 
 # BEC Reply-Chain
@@ -150,7 +171,7 @@ $ cat phish-bec.log
 <font color="#66ffff">[TASK ]</font> Determine whether the supplier mailbox, an internal mailbox, or only the message content was
         compromised.
 
-<a name="internal"></a><hr>
+<a id="internal"></a><hr>
 $ cat phish-internal.log
 
 # Internal Spearphish from Compromised Mailbox
@@ -158,7 +179,7 @@ $ cat phish-internal.log
 <font color="#ff5555">[ALERT]</font> Multiple employees receive a malicious SharePoint-style link from a legitimate internal mailbox.
 <font color="#66ffff">[TASK ]</font> Contain the compromised sender and establish how far the internal campaign propagated.
 
-<a name="voicemail"></a><hr>
+<a id="voicemail"></a><hr>
 $ cat phish-voicemail.log
 
 # Fake Voicemail Notification
@@ -166,7 +187,7 @@ $ cat phish-voicemail.log
 <font color="#ff5555">[ALERT]</font> A voicemail-themed message directs the user to a fake sign-in page and requests MFA approval.
 <font color="#66ffff">[TASK ]</font> Determine whether credential theft and MFA social engineering succeeded.
 
-<a name="mfa"></a><hr>
+<a id="mfa"></a><hr>
 $ cat phish-mfa-expiry.log
 
 # MFA Expiry Portal Phish
@@ -174,7 +195,7 @@ $ cat phish-mfa-expiry.log
 <font color="#ff5555">[ALERT]</font> A fake security notice claims the user must re-register MFA within 24 hours.
 <font color="#66ffff">[TASK ]</font> Check for both credential capture and unauthorised MFA method registration.
 
-<a name="teams"></a><hr>
+<a id="teams"></a><hr>
 $ cat phish-teams.log
 
 # Malicious Teams Message from Trusted User
@@ -182,7 +203,175 @@ $ cat phish-teams.log
 <font color="#ff5555">[ALERT]</font> A collaboration message from an internal user shares an archive and asks recipients to extract it.
 <font color="#66ffff">[TASK ]</font> Determine whether the sender account/device is compromised and whether recipients executed the
         content.
+
+<hr>
+        &lt;&lt; prev    [1]   <a href="#p2">2</a>    <a href="#p2">next &gt;&gt;</a>
 </pre>
+</div>
+
+<div id="p2">
+<pre>
+<a id="edr"></a><hr>
+$ cat mal-edr-block.log
+
+# EDR Blocks Unknown Executable
+
+<font color="#ff5555">[ALERT]</font> EDR blocks an unsigned executable launched from the user Downloads directory.
+<font color="#66ffff">[TASK ]</font> Determine origin, execution status, persistence attempts and whether similar binaries exist elsewhere.
+
+[0x01] <font color="#33ff33">[VALIDATE  ]</font> Validate the detection
+[0x02] <font color="#ffff55">[PROCTREE  ]</font> Build the process tree
+[0x03] <font color="#ffff55">[PROVENANCE]</font> Establish file provenance - Determine how the file arrived, Record first-seen and
+                    creation/modification timestamps.
+[0x04] <font color="#ff77ff">[PERSIST   ]</font> Inspect execution and persistence - Review scheduled tasks, services, autoruns, startup
+                    folders, registry changes, WMI/event subscriptions and other persistence relevant to the
+                    host.
+[0x05] <font color="#ff77ff">[NETWORK   ]</font> Review network behaviour
+[0x06] <font color="#ff77ff">[CREDS     ]</font> Check credential and discovery activity - LSASS access, credential access, network share
+                    discovery, privilege checks
+[0x07] <font color="#ff77ff">[HUNT      ]</font> Hunt enterprise-wide
+[0x08] <font color="#ffff55">[IMPACT    ]</font> Assess impact and scope
+[0x09] <font color="#ff5555">[CONTAIN   ]</font> Contain and eradicate - isolate active compromised hosts, kill/quarantine malicious
+                    processes/files, remove persistence and block infrastructure. Reimage if necessary.
+[0x0A] <font color="#33ff33">[CLOSE     ]</font> Document closure evidence
+
+
+<a id="word"></a><hr>
+$ cat mal-word-child.log
+
+# Word Spawns Suspicious Child Process
+
+<font color="#ff5555">[ALERT]</font> EDR detects WINWORD.EXE creating cmd.exe followed by a network connection.
+<font color="#66ffff">[TASK ]</font> Establish whether a document triggered malicious code execution and whether a payload was retrieved.
+
+[0x01] <font color="#ffff55">[PROCTREE  ]</font> Capture process tree and document path/hash.
+[0x02] <font color="#ffff55">[EXECUTION ]</font> Review Office child-process prevention events and command-line arguments.
+[0x03] <font color="#ff77ff">[NETWORK   ]</font> Correlate outbound connections with file creation and subsequent persistence.
+
+
+<a id="lnk"></a><hr>
+$ cat mal-lnk-script.log
+
+# LNK Launches Script Interpreter
+
+<font color="#ff5555">[ALERT]</font> A shortcut file from an archive launches a script interpreter with hidden arguments.
+<font color="#66ffff">[TASK ]</font> Determine what the shortcut executed and whether second-stage content ran.
+
+[0x01] <font color="#ffff55">[PARSE     ]</font> Parse LNK target, working directory, arguments and icon path.
+[0x02] <font color="#ffff55">[LOGS      ]</font> Review script block/process logs and any downloaded files.
+[0x03] <font color="#ff77ff">[PERSIST   ]</font> Search persistence locations and outbound connections created immediately after execution.
+
+
+<a id="stealer"></a><hr>
+$ cat mal-infostealer.log
+
+# Browser Downloaded Infostealer
+
+<font color="#ff5555">[ALERT]</font> A browser download is followed by credential-store and browser-profile access alerts.
+<font color="#66ffff">[TASK ]</font> Determine whether an information stealer executed and what data may have been collected.
+
+[0x01] <font color="#ffff55">[TRACE     ]</font> Trace download URL, file hash, browser process and user action.
+[0x02] <font color="#ff77ff">[CREDS     ]</font> Review access to browser credential stores, cookies, crypto wallets and local application
+                    data.
+[0x03] <font color="#ff77ff">[NETWORK   ]</font> Check outbound connections, archive creation and newly created scheduled tasks or registry
+                    autoruns.
+
+
+<a id="usb"></a><hr>
+$ cat mal-usb.log
+
+# USB-Delivered Malware
+
+<font color="#ff5555">[ALERT]</font> EDR detects a suspicious executable launched from removable media.
+<font color="#66ffff">[TASK ]</font> Scope removable-media exposure and determine whether execution or propagation occurred.
+
+[0x01] <font color="#ffff55">[IDENTIFY  ]</font> Identify USB serial/device metadata and all hosts (if) where it was mounted.
+[0x02] <font color="#ffff55">[EXECUTION ]</font> Review file copies from removable media and process execution from drive-letter paths.
+[0x03] <font color="#ff77ff">[HUNT      ]</font> Hunt for autorun-like behaviour, shortcut abuse and secondary file creation.
+
+
+<a id="task"></a><hr>
+$ cat mal-sched-task.log
+
+# Scheduled Task Persistence
+
+<font color="#ff5555">[ALERT]</font> A new scheduled task launches an executable from a user-writable directory.
+<font color="#66ffff">[TASK ]</font> Determine task creator, payload origin, privilege and persistence duration.
+
+[0x01] <font color="#ffff55">[COLLECT   ]</font> Collect task name, XML/arguments, creation event and creator process.
+[0x02] <font color="#ff77ff">[PRIVILEGE ]</font> Check whether the task runs as SYSTEM or another privileged account.
+[0x03] <font color="#ffff55">[TRACE     ]</font> Trace payload origin and every execution instance since task creation.
+
+
+<a id="service"></a><hr>
+$ cat mal-service.log
+
+# Suspicious Windows Service
+
+<font color="#ff5555">[ALERT]</font> A new service points to an unusual binary under ProgramData.
+<font color="#66ffff">[TASK ]</font> Determine whether service creation is legitimate software deployment or malware persistence.
+
+[0x01] <font color="#ffff55">[COLLECT   ]</font> Collect service name, binary path, start type and creator process/account.
+[0x02] <font color="#33ff33">[VALIDATE  ]</font> Validate software inventory/change records and signer reputation.
+[0x03] <font color="#ffff55">[EVENTS    ]</font> Review service start events, child processes and outbound connections.
+
+
+<a id="dll"></a><hr>
+$ cat mal-dll-sideload.log
+
+# DLL Sideloading Pattern
+
+<font color="#ff5555">[ALERT]</font> A signed application loads an unsigned DLL from its working directory and then connects externally.
+<font color="#66ffff">[TASK ]</font> Confirm sideloading and identify the malicious DLL origin.
+
+[0x01] <font color="#ff77ff">[MODULES   ]</font> Review module-load telemetry for path/signature anomalies.
+[0x02] <font color="#ffff55">[PATHS     ]</font> Compare application installation path with expected vendor layout.
+[0x03] <font color="#ff77ff">[HUNT      ]</font> Hunt the DLL hash and same side-by-side filename pattern across endpoints.
+
+
+<a id="mshta"></a><hr>
+$ cat mal-mshta.log
+
+# MSHTA Executes Remote Content
+
+<font color="#ff5555">[ALERT]</font> mshta.exe starts from a browser or Office process and reaches an external domain.
+<font color="#66ffff">[TASK ]</font> Determine whether remote script/HTML application content executed.
+
+[0x01] <font color="#ffff55">[CMDLINE   ]</font> Capture full mshta command line and URL.
+[0x02] <font color="#ff77ff">[CHILDREN  ]</font> Review child processes, temporary files and script-engine activity.
+[0x03] <font color="#ff77ff">[HUNT      ]</font> Block/hunt the remote domain and look for persistence after mshta execution.
+
+
+<a id="archive"></a><hr>
+$ cat mal-archive.log
+
+# Archive Extraction Followed by Payload
+
+<font color="#ff5555">[ALERT]</font> A password-protected archive is extracted and an executable launches minutes later.
+<font color="#66ffff">[TASK ]</font> Reconstruct the user action and identify all extracted components.
+
+[0x01] <font color="#ffff55">[ARCHIVE   ]</font> Review archive path, extraction tool command line and resulting files.
+[0x02] <font color="#ff77ff">[PROCESS   ]</font> Identify which extracted item executed and its parent process.
+[0x03] <font color="#ffff55">[CORRELATE ]</font> Correlate network, registry and scheduled-task changes after execution.
+
+
+<a id="c2"></a><hr>
+$ cat mal-c2-beacon.log
+
+# C2 Beacon After Quarantined File
+
+<font color="#ff5555">[ALERT]</font> EDR quarantines a file but the host continues periodic outbound connections.
+<font color="#66ffff">[TASK ]</font> Determine whether a second-stage component or persistence remains after quarantine.
+
+[0x01] <font color="#ff77ff">[PROCESS   ]</font> Do not assume quarantine equals remediation; inspect active processes and persistence.
+[0x02] <font color="#ff77ff">[BEACON    ]</font> Characterise beacon interval, destination and process ownership.
+[0x03] <font color="#ff5555">[CONTAIN   ]</font> Search memory/module/network telemetry for surviving components and isolate if active C2
+                    is confirmed
+
+<hr>
+        <a href="#p1">&lt;&lt; prev</a>    <a href="#p1">1</a>   [2]    next &gt;&gt;
+</pre>
+</div>
 </div>
 </div>
 </body>
