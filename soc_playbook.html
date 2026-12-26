@@ -45,9 +45,20 @@ pre {
 <div class="content">
 <pre>
 
-$ ls
-
-  <a href="#method">method.log</a>   <a href="#m365">phish-m365.log</a>   <a href="#invoice">phish-invoice.log</a>
+$ tree
+.
+|-- <a href="#method">method.log</a>
+|
+`-- phishing/
+    |-- <a href="#m365">phish-m365.log</a>
+    |-- <a href="#invoice">phish-invoice.log</a>
+    |-- <a href="#oauth">phish-oauth.log</a>
+    |-- <a href="#qr">phish-qr.log</a>
+    |-- <a href="#bec">phish-bec.log</a>
+    |-- <a href="#internal">phish-internal.log</a>
+    |-- <a href="#voicemail">phish-voicemail.log</a>
+    |-- <a href="#mfa">phish-mfa-expiry.log</a>
+    `-- <a href="#teams">phish-teams.log</a>
 
 
 <a name="method"></a><hr>
@@ -70,6 +81,8 @@ $ cat method.log
 <a name="m365"></a><hr>
 $ cat phish-m365.log
 
+# Spoofed Microsoft 365 Password Reset
+
 <font color="#66ffff">[TASK]</font> Determine whether any recipient clicked, entered credentials,
        approved MFA, or had a subsequent account takeover.
 
@@ -91,10 +104,98 @@ $ cat phish-m365.log
 <a name="invoice"></a><hr>
 $ cat phish-invoice.log
 
+# Invoice HTML Attachment Credential Phish
+
 <font color="#66ffff">[TASK]</font> Prove whether the attachment was opened, whether credentials were
        submitted, and whether the campaign reached other mailboxes.
 
-<font color="#ff5555">[WARN]</font> no steps logged yet
+[0x01] <font color="#33ff33">[PRESERVE  ]</font> preserve the message and metadata
+[0x02] <font color="#33ff33">[VALIDATE  ]</font> validate sender authenticity
+[0x03] <font color="#ffff55">[SANDBOX   ]</font> analyse the lure (sandbox)
+[0x04] <font color="#ffff55">[SCOPE     ]</font> identify every recipient
+[0x05] <font color="#ffff55">[TRIAGE    ]</font> determine user interaction
+[0x06] <font color="#ff77ff">[IDENTITY  ]</font> correlate identity activity
+[0x07] <font color="#ff77ff">[ENDPOINT  ]</font> inspect affected endpoints
+[0x08] <font color="#ff77ff">[HUNT      ]</font> scope beyond the first user
+[0x09] <font color="#ff5555">[CONTAIN   ]</font> contain based on evidence
+
+<a name="oauth"></a><hr>
+$ cat phish-oauth.log
+
+# OAuth Consent Phishing via Shared Document
+
+<font color="#66ffff">[TASK]</font> Determine the permissions granted, token use, accessed data and
+       whether persistence remains.
+
+[0x01] <font color="#33ff33">[PRESERVE  ]</font> preserve the message and metadata
+[0x02] <font color="#33ff33">[VALIDATE  ]</font> validate sender authenticity
+[0x03] <font color="#ffff55">[SANDBOX   ]</font> analyse the lure (sandbox)
+[0x04] <font color="#ffff55">[SCOPE     ]</font> identify every recipient
+[0x05] <font color="#ffff55">[TRIAGE    ]</font> determine user interaction
+[0x06] <font color="#ff77ff">[IDENTITY  ]</font> correlate identity activity
+[0x07] <font color="#ff77ff">[ENDPOINT  ]</font> inspect affected endpoints
+[0x08] <font color="#ff77ff">[HUNT      ]</font> scope beyond the first user
+[0x09] <font color="#ff5555">[CONTAIN   ]</font> contain based on evidence
+
+<a name="qr"></a><hr>
+$ cat phish-qr.log
+
+# QR Code Phishing from Corporate Email
+
+<font color="#ff5555">[ALERT]</font> A message contains a QR code leading mobile users to a
+        credential-harvesting site.
+<font color="#66ffff">[TASK ]</font> Trace an attack where URL inspection at the email layer may not
+        expose the final destination.
+
+<a name="bec"></a><hr>
+$ cat phish-bec.log
+
+# BEC Reply-Chain
+
+<font color="#ff5555">[ALERT]</font> A trusted supplier conversation suddenly contains revised payment
+        instructions from the same thread.
+<font color="#66ffff">[TASK ]</font> Determine whether the supplier mailbox, an internal mailbox, or
+        only the message content was compromised.
+
+<a name="internal"></a><hr>
+$ cat phish-internal.log
+
+# Internal Spearphish from Compromised Mailbox
+
+<font color="#ff5555">[ALERT]</font> Multiple employees receive a malicious SharePoint-style link from a
+        legitimate internal mailbox.
+<font color="#66ffff">[TASK ]</font> Contain the compromised sender and establish how far the internal
+        campaign propagated.
+
+<a name="voicemail"></a><hr>
+$ cat phish-voicemail.log
+
+# Fake Voicemail Notification
+
+<font color="#ff5555">[ALERT]</font> A voicemail-themed message directs the user to a fake sign-in page
+        and requests MFA approval.
+<font color="#66ffff">[TASK ]</font> Determine whether credential theft and MFA social engineering
+        succeeded.
+
+<a name="mfa"></a><hr>
+$ cat phish-mfa-expiry.log
+
+# MFA Expiry Portal Phish
+
+<font color="#ff5555">[ALERT]</font> A fake security notice claims the user must re-register MFA within
+        24 hours.
+<font color="#66ffff">[TASK ]</font> Check for both credential capture and unauthorised MFA method
+        registration.
+
+<a name="teams"></a><hr>
+$ cat phish-teams.log
+
+# Malicious Teams Message from Trusted User
+
+<font color="#ff5555">[ALERT]</font> A collaboration message from an internal user shares an archive and
+        asks recipients to extract it.
+<font color="#66ffff">[TASK ]</font> Determine whether the sender account/device is compromised and
+        whether recipients executed the content.
 </pre>
 </div>
 </div>
