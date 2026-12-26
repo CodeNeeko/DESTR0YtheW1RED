@@ -70,22 +70,29 @@ $ cat method.log
 <a name="m365"></a><hr>
 $ cat phish-m365.log
 
-<font color="#66ffff">[TASK]</font> Determine whether any recipient clicked, entered credentials, approved MFA, or had a subsequent account takeover.
+<font color="#66ffff">[TASK]</font> Determine whether any recipient clicked, entered credentials,
+       approved MFA, or had a subsequent account takeover.
 
 [0x01] <font color="#33ff33">[PRESERVE  ]</font> message + metadata
 [0x02] <font color="#33ff33">[VALIDATE  ]</font> sender authenticity
 [0x03] <font color="#ffff55">[SANDBOX   ]</font> analyse the lure
 [0x04] <font color="#ffff55">[SCOPE     ]</font> identify every recipient
 [0x05] <font color="#ffff55">[TRIAGE    ]</font> determine user interaction
-[0x06] <font color="#ff77ff">[IDENTITY  ]</font> sign-ins (failed/allowed), MFA prompts, new auth methods, inbox rules, forwarding, risky session activity
-[0x07] <font color="#ff77ff">[ENDPOINT  ]</font> file opened / code execution, file creation, persistence
+[0x06] <font color="#ff77ff">[IDENTITY  ]</font> sign-ins (failed/allowed), MFA prompts, new auth
+                    methods, inbox rules, forwarding, risky session
+                    activity
+[0x07] <font color="#ff77ff">[ENDPOINT  ]</font> file opened / code execution, file creation,
+                    persistence
 [0x08] <font color="#ff77ff">[HUNT      ]</font> same infra, indicators, behaviours: email | DNS | EDR
-[0x09] <font color="#ff5555">[CONTAIN   ]</font> block IOCs, purge, revoke sessions, reset creds, remove attacker-added MFA, contain host
+[0x09] <font color="#ff5555">[CONTAIN   ]</font> block IOCs, purge, revoke sessions, reset creds, remove
+                    attacker-added MFA, contain host
+
 
 <a name="invoice"></a><hr>
 $ cat phish-invoice.log
 
-<font color="#66ffff">[TASK]</font> Prove whether the attachment was opened, whether credentials were submitted, and whether the campaign reached other mailboxes.
+<font color="#66ffff">[TASK]</font> Prove whether the attachment was opened, whether credentials were
+       submitted, and whether the campaign reached other mailboxes.
 
 <font color="#ff5555">[WARN]</font> no steps logged yet
 </pre>
